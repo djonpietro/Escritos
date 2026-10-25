@@ -1,0 +1,58 @@
+\section{Transformação de Box-Cox}
+
+A família de transformações de Box-Cox é uma versão contínua da Escada de Potências de
+Tukey, definida como
+\[
+    X^{(\lambda)} = \begin{cases}
+    \frac{X^\lambda - 1}{\lambda},&\text{ se } \lambda \ne 0 \\
+    \log X,&\text{ se } \lambda = 0
+    \end{cases}
+\]
+onde $X$ é um atributo positivo e $\lambda \in \real$ é o parâmetro.
+Note que $X^{(\lambda)}$ aqui difere da notação usada na Escada de Potências.
+Sobre essas transformações, podemos afirmar que
+
+\begin{itemize}
+\item Se $\lambda \ne 0$, então dividir por $\lambda$ tem o efeito de preservar a ordem
+dos dados originais quando $\lambda < 0$.
+
+\item A exigência de $X$ ser positivo advém de que a família Box-Cox inclui inversões,
+raízes e o logaritmo, que não estão definidos para dados nulos ou negativos.
+No entanto, se o atributo original $W$ não estiver no domínio requisitado, basta fazer
+$X = W + b$, isto é, deslocar os dados para que todos sejam positivos.
+Como vimos na seção \ref{sec:transformacoes lineares}, deslocamentos não alteram a forma
+da distribuição.
+Contudo, convém escolher $b$ pequeno, pois $b$ grande aproxima $\frac{\max X}{\min X}$
+de $1$, o que veremos adiante ser indesejável.
+
+\item A família Box-Cox é contínua em seu parâmetro, pois
+\[
+    \lim_{\lambda \to 0} \frac{X^\lambda - 1}{\lambda} = \log X.
+\]
+Logo, quanto mais $\lambda$ estiver próximo de $0$, mais próximo estamos de uma
+transformação logarítmica, o que não ocorre para a Escada de Potências de Tukey.
+
+\item O efeito de aumentar ou diminuir o parâmetro $\lambda$ é o mesmo da Escada de Potências.
+Aumentá-lo comprime relativamente os valores pequenos e expande os grandes, enquanto
+diminuí-lo causa o efeito oposto.
+\end{itemize}
+
+Vale salientar que as transformações de Box-Cox podem ser menos ou mais efetivas a
+depender da razão $\frac{\max X}{\min X}$.
+Se $\frac{\max X}{\min X} \approx 1$, então para todo $x_1, x_2 \in [\min X, \max X]$ vale
+que
+\[
+    \frac{x_1}{x_2} \approx 1.
+\]
+Se $\lambda = 0$, então a razão entre as taxas de variação nos pontos $x_1$ e $x_2$ no
+intervalo $[\min X, \max X]$ é
+\[
+    \frac{1}{x_1} : \frac{1}{x_2} = \frac{x_2}{x_1} \approx 1.
+\]
+Caso $\lambda \ne 0$, então essa mesma razão é
+\[
+    \frac{x_1^{\lambda - 1}}{x_2^{\lambda-1}} = \left(\frac{x_1}{x_2}\right)^{\lambda - 1} \approx 1.
+\]
+Logo, a taxa de variação é aproximadamente a mesma em todo ponto do intervalo, e a
+transformação comporta-se, na verdade, como uma função linear, não alterando, pois,
+a forma da distribuição, como seria esperado.

@@ -1,6 +1,6 @@
 ---
 name: revisar
-description: Revisa um arquivo .tex dos Escritos com os agentes revisor-gramatical (edita), revisor-matematico (reporta) e revisor-batida (confere os dois), grava os achados em <livro>/docs/ e reverte edições gramaticais reprovadas. Use quando pedirem revisão de um capítulo, seção ou arquivo.
+description: Revisa um arquivo .tex dos Escritos com os agentes revisor-gramatical (edita), revisor-matematico (reporta) e revisor-batida (confere os dois), grava os achados em <livro>/docs/revisoes/ e reverte edições gramaticais reprovadas. Use quando pedirem revisão de um capítulo, seção ou arquivo.
 argument-hint: <arquivo.tex> [tudo|gramatica|matematica]
 ---
 
@@ -40,8 +40,10 @@ Não rode os dois primeiros em paralelo: o matemático precisa ver o texto final
 
 ## 3. Relatório
 
-Grave em `<livro>/docs/revisao-<nome-do-arquivo-sem-.tex>.md` no formato da skill
-`estilo-escritos`. Se o arquivo já existir, **sobrescreva-o**: o relatório
+Grave em `<livro>/docs/revisoes/<caminho>.md`, onde `<caminho>` é o caminho do
+`.tex` relativo ao livro, sem a extensão (`aed/transformacao/boxcox.tex` →
+`docs/revisoes/aed/transformacao/boxcox.md`), no formato da skill
+`estilo-escritos`. Crie as subpastas que faltarem. Se o arquivo já existir, **sobrescreva-o**: o relatório
 descreve só o estado atual do arquivo, com a data desta revisão — sem histórico
 de passadas anteriores (o git guarda isso). Antes de sobrescrever, leia o antigo
 e mantenha numa seção curta **Decisões do autor** os itens que o autor descartou

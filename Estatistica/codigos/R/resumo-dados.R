@@ -86,3 +86,7 @@ grap_simetria <- function(dados) {
 set.seed(123)
 dados_exemplo <- rnorm(100, mean = 10, sd = 2) # Dados assimétricos
 grap_simetria(dados_exemplo)
+hist(dados_exemplo)
+pearson_2(dados_exemplo)
+skew_quantilic(dados_exemplo)
+skew_fisher(dados_exemplo)

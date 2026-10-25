@@ -1,0 +1,48 @@
+\section{Escada de Potências}
+
+A Escada de Potências é um método introduzido por John Tukey para transformar variáveis
+quantitativas positivas aplicando potências ou o logaritmo.
+Comumente, usa-se a técnica com o fim de corrigir assimetria nos dados, estabilizar
+a variância ou linearizar a relação entre duas variáveis.
+
+A família de transformações compreende
+\[
+    x^{(\lambda)} = \begin{cases}
+    x^\lambda,&\text{ se } \lambda > 0 \\
+    \log x,&\text{ se } \lambda = 0    \\
+    -x^\lambda,&\text{ se } \lambda < 0 \\
+    \end{cases}
+\]
+cujos valores típicos do parâmetro $\lambda$ são
+\[
+    -3,\ -2,\ -1,\ -\frac1 2,\ -\frac1 3,\ -\frac1 4,\ 0,\ \frac 1 4,\ \frac 1 3,\ \frac 1 2,\ 1,\ 2 \text{ e } 3.
+\]
+O termo ``escada'' no nome do método vem da ordenação das potências em ordem crescente,
+como se fossem degraus em direção ascendente.
+
+A técnica, em geral, consiste em aumentar ou diminuir iterativamente o valor de
+$\lambda$ ao mesmo tempo que gera gráficos apropriados, como histogramas ou
+\textit{box-plots}, para observar se os dados transformados atingem o objetivo
+previsto.
+Cada argumento de $\lambda$ pode comprimir ou expandir os valores nas caudas da
+distribuição.
+
+\begin{itemize}
+\item $\lambda > 1$ -- comprime valores pequenos e expande os grandes, corrigindo
+assimetria à esquerda.
+
+\item $0 < \lambda < 1$ -- expande dados pequenos, ao mesmo tempo que comprime
+valores altos, servindo para corrigir assimetria à direita leve, como dados de contagem.
+
+\item $\lambda = 0$ -- equivale à transformação logarítmica, usada para consertar
+assimetria à direita moderada a forte.
+
+\item $ \lambda < 0$ -- para dados positivos, valores pequenos são expandidos enquanto
+os grandes são comprimidos, sendo utilizada para corrigir assimetria à direita severa.
+O sinal negativo multiplicado à potência serve para preservar a ordenação dos valores
+das observações, pois
+\begin{gather*}
+	a < b \Longrightarrow a^\lambda > b^\lambda \Longrightarrow -a^\lambda < -b^\lambda
+\end{gather*}
+para $0<a<b$.
+\end{itemize}

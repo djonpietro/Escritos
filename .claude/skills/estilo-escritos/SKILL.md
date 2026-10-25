@@ -20,7 +20,10 @@ disable-model-invocation: true
   `\newtheorem`. Os nomes são do tipo `def:supremo`, `prop:completude infimo`,
   `ax:supremo`, `thm:...`, `cor:...`, `ex:...`. **São nomes de ambiente, não texto**:
   `\begin{prop:completude infimo}` não é prosa e não se corrige.
-- Achados de revisão ficam em `<livro>/docs/`.
+- Achados de revisão ficam em `<livro>/docs/revisoes/`, espelhando a estrutura do
+  livro: a revisão de `aed/transformacao/boxcox.tex` é
+  `docs/revisoes/aed/transformacao/boxcox.md`. Levantamentos do livro inteiro
+  ficam na raiz de `docs/revisoes/`.
 
 ## Língua
 
@@ -46,7 +49,7 @@ Se o erro de língua estiver dentro de uma dessas zonas, ele é reportado, não 
 
 ## Formato do relatório
 
-Espelha `Estatistica/escritos/docs/revisao-erros.md`:
+Espelha `Estatistica/escritos/docs/revisoes/erros.md`:
 
 ```markdown
 # Revisão — <arquivo>
