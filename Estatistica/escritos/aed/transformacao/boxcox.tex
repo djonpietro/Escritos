@@ -56,3 +56,62 @@ Caso $\lambda \ne 0$, então essa mesma razão é
 Logo, a taxa de variação é aproximadamente a mesma em todo ponto do intervalo, e a
 transformação comporta-se, na verdade, como uma função linear, não alterando, pois,
 a forma da distribuição, como seria esperado.
+
+Uma vantagem da família Box-Cox é que o parâmetro $\lambda$ pode ser escolhido de
+maneira sistemática.
+Isso é obtido usando-se o método da Máxima Verossimilhança -- a ser estudado em
+capítulos posteriores -- de forma a maximizar a verossimilhança de obter o atributo
+original supondo que o atributo transformado tem distribuição normal.
+
+Suponha que $Y = X^{(\lambda)}$ e $Y \sim \mathrm{Normal}(\mu, \sigma^2)$, onde
+$X$ é um atributo do quadro $D$ com $n$ observações.
+Já que as transformações Box-Cox são monótonas em $(0, \infty)$, o Teorema
+\ref{thm:fdp transformacao continua} permite-nos dizer que
+\[
+    f_X(x) = f_Y(x^{(\lambda)}) \cdot \left\lvert \frac{d}{dx} x^{(\lambda)} \right\rvert
+    = f_Y(x^{(\lambda)}) \cdot x^{\lambda - 1},
+\]
+pois $\frac{d}{dx} x^{(\lambda)} = x^{\lambda - 1} > 0$ tanto para $\lambda \ne 0$
+quanto para $\lambda = 0$.
+Presumindo independência das observações $\{x_i\}_{i=1}^n$, a verossimilhança dos
+parâmetros $\lambda$, $\mu$ e $\sigma^2$ é a densidade conjunta das observações:
+\[
+    L(\lambda, \mu, \sigma^2) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi\sigma^2}}
+    e^{-\frac{(x_i^{(\lambda)} - \mu)^2}{2\sigma^2}} \times \prod_{i=1}^n x_i^{\lambda - 1}.
+\]
+Na prática, restringe-se $\lambda$ a um intervalo limitado
+$[\lambda_\mathrm{min}, \lambda_\mathrm{max}]$, como $[-2, 2]$, que abrange os degraus
+usuais da Escada de Potências.
+Sendo o logaritmo estritamente crescente, maximizar $L$ equivale a maximizar $\log L$,
+que, descartando a constante $-\frac n2 \log(2\pi)$, é
+\[
+    h(\lambda, \mu, \sigma^2) = - \frac n 2 \log(\sigma^2)
+    - \frac{1}{2\sigma^2} \sum_{i=1}^n (x_i^{(\lambda)} - \mu)^2
+    + (\lambda - 1) \sum_{i=1}^n \log x_i.
+\]
+Como $\mu$ e $\sigma^2$ são desconhecidos, determinemos, para $\lambda$ fixo, os valores
+que maximizam $h$.
+Com efeito
+\[
+\frac{\partial h}{\partial \mu} = \frac{1}{\sigma^2} \sum_{i=1}^n (x_i^{(\lambda)} - \mu)
+\qquad \text{e} \qquad
+\frac{\partial h}{\partial \sigma^2} = - \frac{n}{2\sigma^2} + \frac{1}{2(\sigma^2)^2} \sum_{i=1}^n (x_i^{(\lambda)} - \mu)^2,
+\]
+de modo que, igualando ambas as derivadas a $0$, obtemos que
+\[
+    \hat \mu(\lambda) = \frac 1 n \sum_{i=1}^n x_i^{(\lambda)}
+    \qquad \text{e} \qquad
+    \hat \sigma^2(\lambda) = \frac 1 n \sum_{i=1}^n (x_i^{(\lambda)} - \hat \mu(\lambda))^2.
+\]
+Esse ponto crítico é de máximo, pois $h$ é côncava em $\mu$ e tende a $-\infty$ quando
+$\sigma^2 \to 0^+$ ou $\sigma^2 \to \infty$.
+
+Substituindo esses valores em $h$, o segundo termo passa a valer $-\frac n2$, que não
+depende de $\lambda$.
+Portanto,
+\[
+\hat \lambda = \argmax_{\lambda \in [\lambda_\mathrm{min}, \lambda_\mathrm{max}]}
+- \frac n 2 \log(\hat \sigma^2(\lambda)) + (\lambda - 1)\sum_{i=1}^n \log x_i,
+\]
+problema de uma única variável que pode ser resolvido por algoritmos como o Método de
+Brent.
