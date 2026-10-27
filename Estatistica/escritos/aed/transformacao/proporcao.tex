@@ -1,0 +1,86 @@
+\section{Transformações para Proporções}
+
+Ao tratar atributos que representam proporções, taxas ou probabilidades, outras
+transformações são consideradas mais apropriadas.
+A primeira delas é a transformação \textit{logit}, a qual consiste no logaritmo da
+razão de chance:
+\[
+    \logit p = \log\left(\frac{p}{1-p}\right).
+\]
+A \textit{logit} é uma função monótona crescente em $(0, 1)$, mapeando esse intervalo
+para valores em $(-\infty, \infty)$.
+O efeito de sua aplicação espalha valores nas bordas do intervalo, de modo a tentar
+tornar a distribuição mais simétrica em torno de $0$.
+
+Outra transformação útil é a \textit{probit}, dada por
+\[
+    \Phi^{-1}(p),
+\]
+onde $\Phi^{-1}$ é a inversa da função de distribuição acumulada da normal padrão.
+Assim como a \textit{logit}, ela mapeia os valores originais para $(-\infty, \infty)$,
+e também não está definida em $0$ nem $1$.
+Ela é apropriada quando se supõe que as probabilidades ou taxas advêm de um fenômeno
+com valores normalmente distribuídos.
+
+Como citado, \textit{logit} e \textit{probit} não estão definidas nos extremos $0$ e $1$.
+Para consertar isso, duas abordagens são possíveis.
+A primeira é tomar
+\[
+   P' = \frac{F + \frac 1 2}{N + 1}
+\]
+onde $F$ é a frequência do grupo focal, e $N$ a contagem total.
+Caso esses valores não estejam disponíveis, então podemos adotar
+\[
+    P' = 0.005 + 0.99 \cdot P
+\]
+que mapeia valores $p$ do atributo $P$ em $[0, 1]$ para $[0.005, 0.995]$.
+
+Mais uma função comum é o arcosseno da raiz quadrada (transformação angular), definida por
+\[
+    \arcsin \sqrt{p},
+\]
+que mapeia o intervalo $[0, 1]$ para $[0, \pi / 2]$.
+
+Tukey definiu também uma família de transformações que compreende -- de forma aproximada --
+as demais apresentadas.
+Essa família é definida por
+\[
+    p^{(q)} = \begin{cases}
+    p^q - (1-p)^q,&\text{ se } q \ne 0 \\
+    \logit{p},&\text{ se } q = 0
+    \end{cases}
+\]
+onde $q \in [0, 1]$.
+Quando $q = 0.14$, a transformação é muito próxima de um múltiplo da \textit{probit},
+enquanto $q = 0.41$ gera uma transformação perto de um múltiplo de $\arcsin \sqrt p - \pi/4$.
+Se $q = 1$, então a transformação é linear em $p$, não alterando a forma da distribuição.
+
+Justifica-se a escolha da \textit{logit} para $q=0$ pelo fato de, quando $q \to 0$,
+a expressão $p^q-(1-p)^q$ se comporta como $\logit p$ a menos de um escalonamento.
+Perceba que
+\[
+    p^q - (1-p)^q = e^{\log p^q} - e^{\log (1-p)^q} = e^{q\log p} - e^{q\log (1-p)}.
+\]
+Avaliando o polinômio de Taylor de $e^x$, constata-se que, para $p \in (0, 1)$ fixo e
+$q$ próximo de $0$,
+\begin{align*}
+    p^q - (1-p)^q &\approx 1 + q \log p - 1 - q \log (1-p) \\
+    &= q\, [\log p - \log (1-p)] \\
+    &= q\, \logit{p}.
+\end{align*}
+Como o produto por uma constante não altera a forma da distribuição do atributo, então
+podemos ignorar o parâmetro $q$ multiplicando o \textit{logit} de $p$.
+
+Por um raciocínio análogo àquele tomado na seção \ref{sec:boxcox}, podemos fazer uma
+escolha sistemática do parâmetro $q$ como
+\[
+\hat q = \argmax_{q \in [0, 1]} - \frac n 2 \log(\hat \sigma^2(q)) + \sum_{i=1}^n \log \left( \left. \frac{d}{dp} p^{(q)} \right\lvert_{p=p_i} \right)
+\]
+onde $p_1, \dots, p_n \in (0, 1)$ são as observações, $\hat \sigma^2(q)$ é a variância
+(com divisor $n$) dos $p_i^{(q)}$ e
+\[
+    \log \left( \left. \frac{d}{dp} p^{(q)} \right\lvert_{p=p_i} \right) = \begin{cases}
+    \log q + \log [ p_i^{q-1} + (1-p_i)^{q-1}],&\text{ se } q \ne 0 \\
+    - \log p_i - \log(1-p_i),&\text{ se } q = 0
+    \end{cases}
+\]
