@@ -2,9 +2,9 @@ Na matemática, conjuntos são coleções imutáveis de objetos distintos.
 Na ciência da computação, conferimos a nomenclatura de \textbf{conjuntos} a qualquer
 coleção finita abstrata de objetos.
 A imutabilidade, nesse caso, não é um requisito; conjuntos computacionais podem crescer
-ou diminuir de tamanho ao longo das operações de um algoritmo que o manipula.
-Tais conjuntos que podem ter seu tamanho alterado chamamos de \textbf{dinâmicos}.
-Os conjuntos dinâmicos que também permitem o teste de pertinência de um membro dado
+ou diminuir de tamanho ao longo das operações de um algoritmo que os manipula.
+Chamamos tais conjuntos de \textbf{dinâmicos}.
+Os conjuntos dinâmicos que permitem o teste de pertinência de um membro
 são chamados de \textbf{dicionários}.
 
 Os elementos de um conjunto de dados são, geralmente, um registro, cujos campos podem
@@ -12,37 +12,56 @@ ser de tipos elementares, ponteiros, ou compostos de outros registros.
 Os elementos num conjunto não necessariamente precisam ser todos distintos entre si,
 a exemplo da coleção de idades de um grupo de pessoas; nada impede que haja duas com a
 mesma idade.
-Em alguns casos, o membros de um conjunto possuem uma \textbf{chave} que os identifica, e,
-caso as chaves sejam todas distintas, o conjunto pode ser considerado como uma coleção de
-chaves.
+Em alguns casos, os membros de um conjunto possuem uma \textbf{chave} que os identifica.
+Ao longo deste texto, consideraremos os conjuntos dinâmicos como coleções de chaves
+distintas a fim de simplificar o seu tratamento e especificação de operações básicas.
+
+As operações sobre um conjunto não manipulam os seus membros diretamente, mas por
+meio de referências a eles.
+Uma \textbf{referência} a um membro $x$ de $S$ é um valor que o identifica
+univocamente dentro da estrutura e que dá acesso a ele em tempo constante.
+Num vetor, uma referência é um índice; numa estrutura encadeada, um ponteiro.
+Denotamos por $\nil$ a referência que não aponta para membro algum e, dada uma
+referência $x$, escrevemos $x.\Chave$ para a chave do membro referenciado.
+Ao longo do texto, sempre que não houver ambiguidade, identificaremos o membro com a
+sua referência, dizendo simplesmente ``o membro $x$''.
+Nos algoritmos, variáveis que denotam membros guardam referências a eles: a atribuição
+$y \gets x$ copia a referência, e não o membro, e $x.\Chave$ acessa a chave do membro
+referenciado.
 
 As operações de um conjunto podem ser de dois tipos: consulta ou modificação.
-A primeira apenas resgata um valor, membro ou estatística do conjutno.
-A segundo altera o estado do conjunto, como sua ordenação, inserindo, removendo ou
-modificando membros, entre outras.
+A primeira apenas resgata um valor, membro ou estatística do conjunto.
+A segunda altera o estado do conjunto, inserindo, removendo ou
+modificando membros, por exemplo.
 Em geral, quase todo conjunto aceita as seguintes operações:
 
-\paragraph{Insere($S,x$)} Operação que toma um conjunto $S$ e insere o membro apontado
-por $x$.
-Presume-se que tanto $S$ quanto $x$ já foram inicializados.
-Dependendo da aplicação, a operação pode falhar caso um membro $x$ com a mesma chave
-já exista em $S$.
+\paragraph{Busca($S, k$)} Retorna uma referência a um membro $x$ de $S$ tal que
+$x.\Chave = k$, ou $\nil$ caso nenhum membro tenha tal chave.
 
-\paragraph{Remove($S, x$)} Remove do conjunto $S$ o membro apontado por $x$.
+\paragraph{Insere($S, x$)} Insere em $S$ o elemento referenciado por $x$, cuja chave
+$x.\Chave$ já deve estar definida e não pertencer a $S$.
 
-\paragraph{Busca($S, k$)} Retorna um ponteiro para um membro $x$ em $S$ cuja chave seja
-igual a $k$, ou $\nil$ caso nenhum elemento contenha tal chave.
+\paragraph{Remove($S, x$)} Remove de $S$ o membro referenciado por $x$.
 
-Outras operações básicas que acompanham conjuntos dinâmicos são
+Note que, dentre as operações acima, apenas Busca recebe uma chave: ela é a
+responsável por traduzir uma chave na referência ao membro correspondente.
+As demais operam sobre um membro já localizado.
+A remoção a partir de uma chave $k$ é, então, a composição
+Remove($S$, Busca($S, k$)), o que nos permite analisar separadamente o custo de
+localizar o membro e o de retirá-lo da estrutura.
 
-\paragraph{Máximo($S$)} Retorna o membro $x$ de $S$ cujo valor da chave é máximo no
-conjunto
+Outras operações básicas que acompanham conjuntos dinâmicos, quando há uma ordem
+total sobre as chaves, são:
 
-\paragraph{Mínimo($S$)} Retorna o membro $x$ de $S$ cujo valor da chave é mínimo no
-conjunto
+\paragraph{Mínimo($S$)} Retorna uma referência ao membro de $S$ de menor chave, ou
+$\nil$ quando $S$ é vazio.
 
-\paragraph{Predecesor($S, x$)} Num conjunto ordenado, retorna o membro $w \in S$ que
-precede $x$, ou $\nil$ quando $x$ é o elemento mínimo.
+\paragraph{Máximo($S$)} Retorna uma referência ao membro de $S$ de maior chave, ou
+$\nil$ quando $S$ é vazio.
 
-\paragraph{Sucessor($S, x$)} Num conjunto ordenado, retorna o membro $y \in S$ que
-sucede $x$, ou $\nil$ quando $x$ é o elemento máximo.
+\paragraph{Predecessor($S, x$)} Retorna uma referência ao membro $w$ de $S$ cuja
+chave é a maior dentre as menores que $x.\Chave$, ou $\nil$ quando $x$ é o membro
+mínimo.
+
+\paragraph{Sucessor($S, x$)} Retorna uma referência ao membro $y$ de $S$ cuja chave
+é a menor dentre as maiores que $x.\Chave$, ou $\nil$ quando $x$ é o membro máximo.

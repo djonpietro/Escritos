@@ -1,15 +1,14 @@
 \section{Listas Encadeadas}
 
 Lista encadeada é uma implementação de conjunto dinâmico cujos membros, denominados
-nós, nas suas formas mais simples, detêm um campo de chave e um ponteiro \texttt{proximo}
-que aponta para o próximo membro no conjunto.
-Numa implementação típica, a lista possui dois ponteiros especiais: \texttt{head} e
-\texttt{tail}.
-O \texttt{head} aponta para o primeiro elemento, enquanto o segundo para o último.
+\textbf{nós}, detêm dois campos: a chave e uma referência para o elemento subsequente
+chamada de \texttt{proximo}.
+Numa implementação típica, a lista mantém duas referências especiais: \texttt{head}, que
+referencia o primeiro elemento, e \texttt{tail}, que referencia o último.
 No entanto, para simplificar condições de contorno nas operações de inserção e remoção,
 principalmente no início da lista, adiciona-se um nó chamado de \texttt{sentinela}, que
-não possui chave válida, é apontado pelo \texttt{head} e cujo \texttt{proximo} aponta
-para o primeiro membro efetivo da lista.
+não possui chave válida, é apontado pelo \texttt{head} e cujo \texttt{proximo} referencia
+o primeiro membro efetivo da lista.
 
 As listas encadeadas possuem diversas variações: listas simplesmente encadeadas,
 duplamente encadeadas e circulares.
@@ -25,19 +24,19 @@ No entanto, os vetores fazem melhor aproveitamento da cache devido ao princípio
 localidade espacial.
 No caso de existência de ordenação, a vantagem das listas encadeadas diminui mais,
 pois uma busca num vetor ordenado pode ser executada em tempo logarítmico, enquanto
-nas listas continua sendo realizado em tempo linear.
+nas listas continua sendo realizada em tempo linear.
 
 \subsection{Lista Simplesmente Encadeada}
 
 Consiste na implementação mais simples para uma lista encadeada.
 A lista mantém três atributos: \texttt{head}, \texttt{tail} e o número de elementos.
-Uma busca nessa lista consiste numa pesquisa sequencial: percorremos cada elemento,
+Uma busca nessa lista consiste numa pesquisa sequencial: percorre-se cada elemento
 seguindo os ponteiros de \texttt{proximo} até obter a chave desejada.
-É importante frisar que o que é retornado não é um ponteiro para o membro cuja chave
-é aquela sendo pesquisada, mas sim um ponteiro para o membro anterior.
+É importante frisar que a referência retornada não corresponde àquela cuja chave está
+sendo pesquisada, mas sim uma referência para o membro anterior.
 Isso porque um nó não conhece aquele que o antecede, apenas o que lhe sucede.
 
-\begin{function}
+\begin{function}[h]
 \SetAlgoLined
 \caption{Busca-Lista($L$, $k$)}
 $w \gets L.\Head$\;
@@ -50,40 +49,40 @@ $w \gets L.\Head$\;
 \Retorna{$w$}\;
 \end{function}
 
-A inserção é feita tomando-se como argumento o nó \texttt{prev} que antecederá o novo
+A inserção é feita tomando-se como argumento o nó $\prev$ que antecederá o novo
 membro do conjunto.
-Neste momento, é feito o ajuste dos ponteiros de \texttt{proximo}, a fim de que o
-\texttt{proximo} de \texttt{prev} aponte para o novo membro, e o \texttt{proximo} desse
-último aponte para o antigo sucessor de \texttt{prev}.
-Se \texttt{prev} era o \texttt{tail} da lista, então o novo nó será o novo \texttt{tail},
+Neste momento, é feito o ajuste das referências de \texttt{proximo}, a fim de que o
+\texttt{proximo} de $\prev$ aponte para o novo membro, e o \texttt{proximo} desse
+último aponte para o antigo sucessor de $\prev$.
+Se $\prev$ era o \texttt{tail} da lista, então o novo nó será o novo \texttt{tail},
 o que pode ser feito verificando-se se o \texttt{proximo} do novo é $\nil$.
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
-\caption{Insere-Lista($L$, prev, $x$)}
-$x.\Prox \gets $ prev.\Prox\;
-prev.\Prox $\gets x$\;
+\caption{Insere-Lista($L$, $\prev$, $x$)}
+$x.\Prox \gets \prev.\Prox$\;
+$\prev.\Prox \gets x$\;
 \Se{$x.\Prox = \nil$}{
     $L.\Tail \gets x$\;
 }
 $L.\NumElem \gets L.\NumElem + 1$\;
 \end{function}
 
-A remoção toma como argumento o nó \texttt{prev} que precede aquele que será removido.
-Nessa operação, o \texttt{proximo} de \texttt{prev} irá apontar para o \texttt{proximo}
+A remoção toma como argumento o nó $\prev$ que precede aquele que será removido.
+Nessa operação, o \texttt{proximo} de $\prev$ irá apontar para o \texttt{proximo}
 do nó retirado.
-Se o removido era o \texttt{tail}, então \texttt{prev} passa a ocupar essa função.
+Se o removido era o \texttt{tail}, então $\prev$ passa a ocupar essa função.
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
-\caption{Remove-Lista($L$, prev)}
-\Se{$\mathrm{prev}.\Prox = \nil$}{
+\caption{Remove-Lista($L$, $\prev$)}
+\Se{$\prev.\Prox = \nil$}{
     \Retorna\;
 }
-$x \gets \mathrm{prev}.\Prox$\;
-prev.\Prox $\gets x.\Prox$\;
-\Se{$\mathrm{prev}.\Prox = \nil$}{
-    $L.\Tail \gets$ prev\;
+$x \gets \prev.\Prox$\;
+$\prev.\Prox \gets x.\Prox$\;
+\Se{$\prev.\Prox = \nil$}{
+    $L.\Tail \gets \prev$\;
 }
 $L.\NumElem \gets L.\NumElem - 1$\;
 \end{function}
@@ -91,12 +90,12 @@ $L.\NumElem \gets L.\NumElem - 1$\;
 \subsection{Lista Duplamente Encadeada}
 
 Essa variante funciona de maneira análoga à encadeada simples.
-O adicional é que os membros agora possuem um ponteiro de \texttt{anterior}, que aponta
+O adicional é que os membros agora possuem uma referência de \texttt{anterior}, que aponta
 para o nó antecessor.
 Nesse caso, a busca pode retornar um ponteiro para o próprio elemento que possui a chave
 pesquisada.
 
-\begin{function}
+\begin{function}[h]
 \SetAlgoLined
 \caption{Busca-Lista-D($L$, $k$)}
 $w \gets L.\Head.\Prox$\;
@@ -109,12 +108,12 @@ $w \gets L.\Head.\Prox$\;
 \Retorna{$w$}\;
 \end{function}
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
-\caption{Insere-Lista-D($L$, prev, $x$)}
-$x.\Prox \gets $ prev.\Prox\;
-prev.\Prox $\gets x$\;
-$x.\Ant \gets \mathrm{prev}$\;
+\caption{Insere-Lista-D($L$, $\prev$, $x$)}
+$x.\Prox \gets \prev.\Prox$\;
+$\prev.\Prox \gets x$\;
+$x.\Ant \gets \prev$\;
 \eSe{$x.\Prox = \nil$}{
     $L.\Tail \gets x$\;
 }
@@ -130,13 +129,13 @@ $L.\NumElem \gets L.\NumElem + 1$\;
 \Se{$x = L.\Head$}{
     \Retorna\;
 }
-$\mathrm{prev} \gets x.\Ant$\;
-$\mathrm{prev}.\Prox \gets x.\Prox$\;
-\eSe{$\mathrm{prev}.\Prox = \nil$}{
-    $L.\Tail \gets$ prev\;
+$\prev \gets x.\Ant$\;
+$\prev.\Prox \gets x.\Prox$\;
+\eSe{$\prev.\Prox = \nil$}{
+    $L.\Tail \gets \prev$\;
 }
 {
-    $x.\Prox.\Ant \gets \mathrm{prev}$\;
+    $x.\Prox.\Ant \gets \prev$\;
 }
 $L.\NumElem \gets L.\NumElem - 1$\;
 \end{function}
@@ -161,7 +160,7 @@ O que muda é a condição de parada quando a chave não existe.
 Em vez de encerrar quando atingir $\nil$, o critério de parada passa a ser revisitar a
 sentinela.
 
-\begin{function}
+\begin{function}[h]
 \SetAlgoLined
 \caption{Busca-Lista-DC($L$, $k$)}
 $w \gets L.\Head.\Prox$\;
@@ -180,12 +179,12 @@ Desse modo, as inserções e remoções funcionam da mesma forma independentemen
 realizamos na lista.
 A única operação que deve ser coibida é a remoção da própria sentinela.
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
-\caption{Insere-Lista-DC($L$, prev, $x$)}
-$x.\Prox \gets \mathrm{prev}.\Prox$ \;
-prev.\Prox $\gets x$\;
-$x.\Ant \gets \mathrm{prev}$\;
+\caption{Insere-Lista-DC($L$, $\prev$, $x$)}
+$x.\Prox \gets \prev.\Prox$ \;
+$\prev.\Prox \gets x$\;
+$x.\Ant \gets \prev$\;
 $x.\Prox.\Ant \gets x$\;
 $L.\NumElem \gets L.\NumElem + 1$\;
 \end{function}
@@ -196,8 +195,8 @@ $L.\NumElem \gets L.\NumElem + 1$\;
 \Se{$x = L.\Head$}{
     \Retorna\;
 }
-$\mathrm{prev} \gets x.\Ant$\;
-$\mathrm{prev}.\Prox \gets x.\Prox$\;
-$x.\Prox.\Ant \gets \mathrm{prev}$\;
+$\prev \gets x.\Ant$\;
+$\prev.\Prox \gets x.\Prox$\;
+$x.\Prox.\Ant \gets \prev$\;
 $L.\NumElem \gets L.\NumElem - 1$\;
 \end{function}

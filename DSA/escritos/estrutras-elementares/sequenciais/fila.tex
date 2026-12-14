@@ -12,7 +12,7 @@ encadeadas.
 A forma mais intuitiva de criar uma fila com um vetor é inserir os novos membros
 num extremo, e remover a partir do outro.
 Entretanto, supondo que as inserções são feitas no início e as remoções no fim do vetor,
-toda inserção implicaria na movimentação de todos os elementos já presentes.
+toda inserção implicaria a movimentação de todos os elementos já presentes.
 O mesmo valeria caso as remoções fossem no início.
 
 Uma abordagem possível para realizar as operações de \textit{enqueue} e \textit{dequeue}
@@ -26,14 +26,15 @@ na posição $r$ do vetor.
 A operação de \textit{dequeue} é realizada retornando o membro apontado por $f$ e depois
 fazendo $f \gets (f + 1) \bmod n$.
 
-\begin{algorithm}
+\begin{algorithm}[h]
+\caption{Operações de fila com vetores.}
 \SetAlgoLined
 \Fn{\Enqueue{$Q$, $x$}}{
     \Se{$Q.\NumElem = Q.\Len$}{
         \textbf{erro} ``overflow''\;
     }
     $Q.r \gets (Q.r + 1) \bmod Q.\Len$\;
-    $Q[Q.r] \gets *x$\;
+    $Q[Q.r] \gets x$\;
     $Q.\NumElem \gets Q.\NumElem + 1$\;
 }
 
@@ -55,7 +56,8 @@ A razão é a mesma explicada para as pilhas: não é possível realizar a remo�
 do último elemento da lista sem buscar o elemento que o antecede, fazendo com que
 a operação não seja realizada em tempo constante.
 
-\begin{algorithm}
+\begin{algorithm}[h]
+\caption{Operações de fila com lista encadeada.}
 \SetAlgoLined
 \Fn{\Enqueue{$Q$, $x$}}{
     \InsereLista{$Q$, $Q.\Tail$, $x$}\;
@@ -65,7 +67,7 @@ a operação não seja realizada em tempo constante.
     \Se{$Q.\Head.\Prox = \nil$}{
         \textbf{erro} ``underflow''\;
     }
-    $x \gets *(Q.\Head.\Prox)$\;
+    $x \gets Q.\Head.\Prox$\;
     \RemoveLista{$Q$, $Q.\Head$}\;
     \Retorna{$x$}\;
 }

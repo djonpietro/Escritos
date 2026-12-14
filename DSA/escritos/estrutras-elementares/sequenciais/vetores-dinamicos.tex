@@ -13,7 +13,7 @@ vetor, portanto,
 \]
 
 Na sua formulação mais simples, vetores possuem dois atributos principais: tamanho --
-o número máximo de elementos que ele suporta -- e o número efetivo de membros.
+o número máximo de elementos que eles suportam -- e o número efetivo de membros.
 Chamamos de estáticos os vetores que possuem tamanho previamente determinado e fixo,
 enquanto são denominados dinâmicos aqueles cujo tamanho varia conforme a necessidade
 da aplicação.
@@ -28,7 +28,7 @@ Com isso, a sua complexidade é $O(n)$.
 Para vetores, é conveniente retornar o índice do elemento sendo buscado, e, caso ele
 não exista, retornamos $-1$ no lugar.
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
 \caption{Busca-Vetor($S$, $k$)}
 $i \gets 0$\;
@@ -46,7 +46,7 @@ e o índice da posição em que ele será colocado.
 Como pode ser necessário mover os membros já presentes para inserir um novo, ou realocar
 o vetor quando esse já está cheio, a inserção tem complexidade $O(n)$.
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
 \caption{Insere-Vetor($S$, $x$, $i$)}
 \Se{$i < 0\ \Ou\ i > S.\NumElem$}{
@@ -69,7 +69,7 @@ elemento logo após o último membro, de forma a não executar o laço que move 
 partir do índice $i$ uma posição adiante.
 Com isso, a inserção assume complexidade $O(1)$ a menos de uma realocação com custo $O(n)$.
 
-\begin{function}
+\begin{function}[h]
 \SetAlgoLined
 \caption{Realoca-Vetor($S$)}
     $T \gets \Aloca{$S.\Len * 2$}$\;
@@ -87,7 +87,7 @@ Em vetores não ordenados, a remoção pode ser realizada simplesmente copiando 
 elemento para a posição daquele que está sendo retirado.
 Desse modo, a remoção é executada em tempo constante.
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
 \caption{Remove-Vetor($S$, $i$)}
 \Se{$S.\NumElem = 0$}{
@@ -116,7 +116,7 @@ Remoções em vetores ordenados requerem que todo membro que sucedia aquele que 
 retirado seja movido para uma posição atrás.
 Por consequência, a complexidade da operação é $O(n)$.
 
-\begin{function}[H]
+\begin{function}[h]
 \SetAlgoLined
 \caption{Remove-Vetor-Ordenado($S$, $i$)}
 \Se{$S.\NumElem = 0$}{
